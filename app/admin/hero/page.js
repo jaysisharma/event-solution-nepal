@@ -232,8 +232,8 @@ export default function HeroAdminPage() {
 
     const handleCropConfirm = async () => {
         try {
-            // Force 500x425 output
-            const croppedImageBlob = await getCroppedImg(cropImageSrc, croppedAreaPixels, 0, { horizontal: false, vertical: false }, 500, 425);
+            // Force 1000x850 output (2x Retina for 500x425 hero container)
+            const croppedImageBlob = await getCroppedImg(cropImageSrc, croppedAreaPixels, 0, { horizontal: false, vertical: false }, 1000, 850);
 
             // Create a File object from Blob to mimic standard file upload
             const file = new File([croppedImageBlob], "cropped-hero-image.jpg", { type: "image/jpeg" });

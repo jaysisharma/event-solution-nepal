@@ -239,9 +239,10 @@
 
 .imageContainer {
     position: relative;
-    width: 100%;
-    max-width: 600px;
-    aspect-ratio: 16 / 9;
+    width: 500px;
+    height: 425px;
+    /* Fixed height matching 500/425 ratio */
+    max-width: 100%;
     margin: 0 auto;
 }
 
