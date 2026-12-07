@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { X, Calendar, MapPin, ArrowRight, ExternalLink, Sparkles } from 'lucide-react';
 import styles from './AnnouncementPopup.module.css';
@@ -116,9 +117,9 @@ export default function AnnouncementPopup({ popup, previewMode = false, onCloseP
         };
     }, [visible, handleClose]);
 
-    if (!popup || !visible) return null;
+    if (!popup || !visible || typeof document === 'undefined') return null;
 
-    return (
+    return createPortal(
         <div
             className={styles.overlay}
             role="dialog"
@@ -145,18 +146,11 @@ export default function AnnouncementPopup({ popup, previewMode = false, onCloseP
                             alt={popup.title}
                             className={styles.mediaImg}
                         />
-                        <div className={styles.mediaGradient} />
-                        {popup.badge && (
-                            <span className={styles.badge}>
-                                <Sparkles size={13} />
-                                {popup.badge}
-                            </span>
-                        )}
                     </div>
                 )}
 
                 <div className={styles.body}>
-                    {!popup.image && popup.badge && (
+                    {popup.badge && (
                         <span className={styles.badgeInline}>
                             <Sparkles size={13} />
                             {popup.badge}
@@ -205,6 +199,7 @@ export default function AnnouncementPopup({ popup, previewMode = false, onCloseP
                     </div>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 }
