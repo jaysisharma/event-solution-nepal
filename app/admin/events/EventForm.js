@@ -612,6 +612,20 @@ export default function EventForm({ initialData, action, mode = 'create', isInli
                         />
                     </div>
 
+                    <div className={`${styles.formGroup} ${styles.fullWidth}`}>
+                        <label className={styles.label}>Official Website / External Registration URL (Optional)</label>
+                        <input
+                            name="registrationUrl"
+                            type="url"
+                            defaultValue={initialData?.registrationUrl || ''}
+                            placeholder="e.g. https://www.higex.org"
+                            className={styles.input}
+                        />
+                        <p style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '0.35rem' }}>
+                            Displayed under Registration Information when built-in ticket booking is not enabled.
+                        </p>
+                    </div>
+
                     {/* --- Ticket Types Section --- */}
                     <div className={styles.fullWidth} style={{ background: '#f8fafc', padding: '1.5rem', borderRadius: '0.5rem', marginBottom: '1.5rem', border: '1px solid #e2e8f0' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>

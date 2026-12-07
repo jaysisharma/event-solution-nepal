@@ -123,6 +123,24 @@ async function main() {
     } catch (popupErr) {
         console.warn('⚠️ Warning seeding default site popup:', popupErr.message);
     }
+
+    // Backfill official registration website URL for Himalayan Green Energy Expo events if unset
+    try {
+        const updatedExpo = await prisma.event.updateMany({
+            where: {
+                title: { contains: 'Himalayan Green Energy Expo', mode: 'insensitive' },
+                registrationUrl: null,
+            },
+            data: {
+                registrationUrl: 'https://www.higex.org',
+            },
+        });
+        if (updatedExpo.count > 0) {
+            console.log(`🔗 Backfilled registrationUrl for ${updatedExpo.count} Himalayan Green Energy Expo event(s).`);
+        }
+    } catch (regErr) {
+        console.warn('⚠️ Warning backfilling HIGEX registrationUrl:', regErr.message);
+    }
 }
 
 main()

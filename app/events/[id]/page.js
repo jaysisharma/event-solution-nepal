@@ -1,7 +1,7 @@
 import React from 'react';
 import prisma from '@/lib/db';
 import Image from 'next/image';
-import { MapPin, Clock, Calendar, ArrowLeft } from 'lucide-react';
+import { MapPin, Clock, ArrowLeft, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import TicketRequestForm from '@/components/TicketRequestForm';
@@ -139,12 +139,40 @@ export default async function EventDetailsPage({ params }) {
                             </div>
                         ) : (
                             <div style={{ textAlign: 'center', padding: '3rem 2rem', background: '#f8fafc', borderRadius: '1rem', border: '1px solid #e2e8f0' }}>
-                                <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', color: '#1e293b' }}>
+                                <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.75rem', color: '#1e293b' }}>
                                     Registration Information
                                 </h2>
-                                <p style={{ color: '#64748b', fontSize: '1.1rem' }}>
-                                    Online registration is not available for this event. Please contact the organizers directly for more information.
-                                </p>
+                                {event.registrationUrl ? (
+                                    <>
+                                        <p style={{ color: '#64748b', fontSize: '1.05rem', marginBottom: '1.5rem' }}>
+                                            Registration and visitor passes for this event are available on the official event website.
+                                        </p>
+                                        <a
+                                            href={event.registrationUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            style={{
+                                                display: 'inline-flex',
+                                                alignItems: 'center',
+                                                gap: '8px',
+                                                padding: '0.85rem 1.75rem',
+                                                borderRadius: '10px',
+                                                backgroundColor: '#054F9E',
+                                                color: '#ffffff',
+                                                fontWeight: 600,
+                                                fontSize: '1rem',
+                                                textDecoration: 'none',
+                                            }}
+                                        >
+                                            <span>Visit Official Website</span>
+                                            <ExternalLink size={18} />
+                                        </a>
+                                    </>
+                                ) : (
+                                    <p style={{ color: '#64748b', fontSize: '1.1rem' }}>
+                                        Online registration is not available for this event. Please contact the organizers directly for more information.
+                                    </p>
+                                )}
                             </div>
                         )}
                     </div>

@@ -27,8 +27,9 @@ model Event {
   status    String   @default("UPCOMING") // UPCOMING, COMPLETED
   organizer String?
   managedBy String?
-  description String?
-  isFeatured Boolean @default(false)
+  description     String?
+  registrationUrl String?
+  isFeatured      Boolean @default(false)
   ticketTemplate String?  // URL to clean ticket image
   ticketConfig   String?  // JSON string for field positions/styles
   ticketPrice    String   @default("0")

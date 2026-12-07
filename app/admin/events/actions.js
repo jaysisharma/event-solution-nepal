@@ -63,6 +63,8 @@ export async function addEvent(formData) {
     const { organizer, managedBy } = resolveEntityFields(formData);
 
     const description = formData.get('description');
+    const registrationUrlRaw = formData.get('registrationUrl');
+    const registrationUrl = typeof registrationUrlRaw === 'string' && registrationUrlRaw.trim() ? registrationUrlRaw.trim() : null;
 
     if (!title || !date || !month || !year || !location || !time) {
         return { success: false, message: "Missing required fields (Title, Date, Month, Year, Location, Time)" };
@@ -119,6 +121,7 @@ export async function addEvent(formData) {
                 managedBy,
                 eventDate: parseEventDate(month, date, year),
                 description: description || '',
+                registrationUrl,
                 isFeatured: formData.get('isFeatured') === 'on',
             },
         });
@@ -174,6 +177,8 @@ export async function updateEvent(formData) {
     const time = formData.get('time');
     // const status = formData.get('status'); // Auto-calculated
     const description = formData.get('description');
+    const registrationUrlRaw = formData.get('registrationUrl');
+    const registrationUrl = typeof registrationUrlRaw === 'string' && registrationUrlRaw.trim() ? registrationUrlRaw.trim() : null;
     const imageFile = formData.get('image');
     const ticketTemplateFile = formData.get('ticketTemplate');
     const ticketConfig = formData.get('ticketConfig');
@@ -205,6 +210,7 @@ export async function updateEvent(formData) {
             managedBy,
             eventDate: parseEventDate(month, date, year),
             description: description || '',
+            registrationUrl,
             isFeatured: formData.get('isFeatured') === 'on',
             ticketPrice: ticketPrice || "0",
             ticketTypes: ticketTypes || null,
@@ -245,6 +251,7 @@ export async function updateEvent(formData) {
         });
 
         revalidatePath('/admin/events');
+        revalidatePath(`/events/${id}`);
         revalidatePath('/');
         return { success: true, message: "Event updated successfully" };
     } catch (error) {
