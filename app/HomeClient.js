@@ -21,10 +21,11 @@ import Button from "@/components/Button";
 import Testimonials from "@/components/Testimonials";
 import UpcomingEvents from "@/components/UpcomingEvents";
 import HomeExhibitors from "@/components/HomeExhibitors";
+import AnnouncementPopup from "@/components/AnnouncementPopup";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function HomeClient({ initialPartners, initialEvents, partnerLogos, initialTestimonials, heroSlides, serverTime, heroSettings, initialTimeline, initialProjects }) {
+export default function HomeClient({ initialPartners, initialEvents, partnerLogos, initialTestimonials, heroSlides, serverTime, heroSettings, initialTimeline, initialProjects, activePopup }) {
     const container = useRef();
 
     useGSAP(() => {
@@ -87,6 +88,7 @@ export default function HomeClient({ initialPartners, initialEvents, partnerLogo
     }, { scope: container });
     return (
         <div ref={container} className={styles.page}>
+            <AnnouncementPopup popup={activePopup} />
             {/* New Hero Section */}
             <Hero
                 partners={initialPartners}

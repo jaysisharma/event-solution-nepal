@@ -87,6 +87,42 @@ async function main() {
     } catch (sanitizeErr) {
         console.warn('⚠️ Warning updating legacy exhibitor logos:', sanitizeErr.message);
     }
+
+    // Seed default SitePopup for Himalayan Green Energy Expo 2027 only when no popups exist yet
+    try {
+        const popupCount = await prisma.sitePopup.count();
+        if (popupCount === 0) {
+            const expoEvent = await prisma.event.findFirst({
+                where: {
+                    title: { contains: 'Himalayan Green Energy Expo', mode: 'insensitive' }
+                },
+                orderBy: { id: 'desc' }
+            });
+
+            await prisma.sitePopup.create({
+                data: {
+                    isActive: true,
+                    badge: '5th Edition · South Asia’s Clean Energy Expo',
+                    title: 'Himalayan Green Energy Expo 2027',
+                    subtitle: '"Resilient Energy, Prosperous Nepal"',
+                    description: 'Jointly organized by IPPAN and Event Solution Pvt. Ltd., featuring 150+ exhibitors and 300+ stalls across hydropower, solar, wind, BESS, green hydrogen, and electric vehicles.',
+                    image: '/images/higex-2027-poster.jpg',
+                    eventDate: 'Jan 17 – 19, 2027 (Magh 3–5, 2083)',
+                    venue: 'Bhrikutimandap, Kathmandu',
+                    ctaLabel: 'View Event Details',
+                    ctaUrl: expoEvent ? `/events/${expoEvent.id}` : '/events',
+                    secondaryLabel: 'Visit higex.org',
+                    secondaryUrl: 'https://www.higex.org',
+                    showOncePerSession: true,
+                }
+            });
+            console.log('✅ Seeded default Himalayan Green Energy Expo 2027 popup.');
+        } else {
+            console.log('ℹ️ Site popups already exist.');
+        }
+    } catch (popupErr) {
+        console.warn('⚠️ Warning seeding default site popup:', popupErr.message);
+    }
 }
 
 main()

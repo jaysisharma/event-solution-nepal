@@ -35,7 +35,7 @@ export default async function Home() {
   const companyDir = path.join(process.cwd(), 'public/company');
 
   // Fetch all data in parallel
-  let partners = [], events = [], testimonials = [], heroSlides = [], heroSettingsRaw = null, timelineMemories = [], projects = [], partnerLogos = [];
+  let partners = [], events = [], testimonials = [], heroSlides = [], heroSettingsRaw = null, timelineMemories = [], projects = [], partnerLogos = [], activePopup = null;
 
   try {
     // Mark past events as COMPLETED first, so this visit already shows the right list.
@@ -49,7 +49,8 @@ export default async function Home() {
       fetchedHeroSettings,
       fetchedTimeline,
       fetchedProjects,
-      fetchedLogos
+      fetchedLogos,
+      fetchedPopup
     ] = await Promise.all([
       prisma.partner.findMany({ orderBy: { order: 'asc' } }),
       prisma.event.findMany({
@@ -71,7 +72,11 @@ export default async function Home() {
           console.error("Error reading company logos:", error);
           return [];
         }
-      })()
+      })(),
+      prisma.sitePopup.findFirst({
+        where: { isActive: true },
+        orderBy: { updatedAt: 'desc' }
+      })
     ]);
 
     partners = fetchedPartners;
@@ -82,6 +87,7 @@ export default async function Home() {
     timelineMemories = fetchedTimeline;
     projects = fetchedProjects;
     partnerLogos = fetchedLogos;
+    activePopup = fetchedPopup;
 
   } catch (error) {
     console.warn("Database unreachable during build (this is expected during Docker build):", error.message);
@@ -112,6 +118,7 @@ export default async function Home() {
         heroSettings={heroSettings}
         initialTimeline={timelineMemories}
         initialProjects={projects}
+        activePopup={activePopup}
       />
       <JsonLd data={{
         "@context": "https://schema.org",
