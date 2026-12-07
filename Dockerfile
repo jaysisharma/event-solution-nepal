@@ -10,6 +10,10 @@ RUN apk add --no-cache libc6-compat python3 make g++ build-base cairo-dev pango-
 
 WORKDIR /app
 
+# Build native modules (canvas) against the Node headers already in this image,
+# instead of downloading them from unofficial-builds.nodejs.org during npm ci.
+ENV npm_config_nodedir=/usr/local
+
 # Install dependencies based on the preferred package manager
 COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
 RUN \
