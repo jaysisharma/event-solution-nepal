@@ -38,8 +38,10 @@ export default async function Home() {
   let partners = [], events = [], testimonials = [], heroSlides = [], heroSettingsRaw = null, timelineMemories = [], projects = [], partnerLogos = [];
 
   try {
+    // Mark past events as COMPLETED first, so this visit already shows the right list.
+    await updateEventStatuses().catch(e => console.error("Update statuses failed:", e));
+
     const [
-      _updateStatus,
       fetchedPartners,
       fetchedEvents,
       fetchedTestimonials,
@@ -49,7 +51,6 @@ export default async function Home() {
       fetchedProjects,
       fetchedLogos
     ] = await Promise.all([
-      updateEventStatuses().catch(e => console.error("Update statuses failed:", e)),
       prisma.partner.findMany({ orderBy: { order: 'asc' } }),
       prisma.event.findMany({
         where: { isFeatured: true, status: 'UPCOMING' },

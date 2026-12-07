@@ -2,6 +2,7 @@ import prisma from "@/lib/db";
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import EventsListClient from "@/components/EventsListClient";
+import { updateEventStatuses } from "@/lib/eventUtils";
 
 export const dynamic = 'force-dynamic';
 
@@ -11,6 +12,9 @@ export const metadata = {
 };
 
 export default async function EventsPage() {
+    // Move events whose last day has passed to "past events" before listing.
+    await updateEventStatuses();
+
     const events = await prisma.event.findMany({
         where: {
             OR: [
