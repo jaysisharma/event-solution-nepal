@@ -4,6 +4,7 @@ import { cookies, headers } from 'next/headers';
 import { isRateLimited } from '@/lib/rateLimit';
 import prisma from '@/lib/db';
 import { encrypt } from '@/lib/auth';
+import { logAuthEvent } from '@/lib/audit';
 import { redirect } from 'next/navigation';
 import bcrypt from 'bcryptjs';
 
@@ -22,6 +23,7 @@ export async function loginAction(prevState, formData) {
     });
 
     if (!admin || !(await bcrypt.compare(password, admin.password))) {
+        await logAuthEvent(prisma, { action: 'LOGIN_FAILED', username });
         return { error: 'Invalid credentials' };
     }
 
@@ -37,10 +39,13 @@ export async function loginAction(prevState, formData) {
         path: '/',
     });
 
+    await logAuthEvent(prisma, { action: 'LOGIN', username: admin.username, userId: admin.id });
+
     redirect('/admin');
 }
 
 export async function logoutAction() {
+    await logAuthEvent(prisma, { action: 'LOGOUT' });
     (await cookies()).delete('session');
     redirect('/admin/login');
 }

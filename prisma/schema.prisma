@@ -306,3 +306,23 @@ model Exhibitor {
   @@unique([editionId, slug])
 }
 
+
+// Audit trail: one row per database write made through the app (and login/logout).
+// Written automatically by the Prisma extension in lib/db.js; viewable at /admin/logs.
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  actor     String   // admin username, "public visitor", "system" or a named person/tool
+  actorId   String?  // AdminUser.id when the actor is a logged-in admin
+  action    String   // CREATE, UPDATE, DELETE, UPSERT, CREATE_MANY, UPDATE_MANY, DELETE_MANY, LOGIN, LOGIN_FAILED, LOGOUT
+  model     String   // Prisma model name, e.g. "Event"
+  recordId  String?
+  summary   String?  // human-readable one-liner, e.g. title of the record
+  changes   Json?    // the data that was written (passwords redacted)
+  ip        String?
+  source    String?  // "admin", "public", "system" or "manual"
+
+  @@index([createdAt])
+  @@index([model, recordId])
+  @@index([actor])
+}
