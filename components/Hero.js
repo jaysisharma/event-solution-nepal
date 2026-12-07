@@ -163,9 +163,9 @@ const Hero = ({ partners, partnerLogos, slides, serverTime }) => {
                                                         alt={img.title}
                                                         fill
                                                         priority={index === 0}
-                                                        sizes="(max-width: 768px) 100vw, 80vw"
+                                                        sizes="(max-width: 768px) 100vw, 600px"
                                                         className={styles.mainImage}
-                                                        quality={75}
+                                                        quality={90}
                                                     />
                                                 )}
                                             </div>

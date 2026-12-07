@@ -239,10 +239,9 @@
 
 .imageContainer {
     position: relative;
-    width: 500px;
-    height: 425px;
-    /* Fixed height matching 500/425 ratio */
-    max-width: 100%;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 16 / 9;
     margin: 0 auto;
 }
 
@@ -256,8 +255,6 @@
     overflow: hidden;
     box-shadow: 0 25px 50px -12px rgba(6, 78, 161, 0.1);
     z-index: 10;
-    position: relative;
-    /* Ensure wrapper handles stacking */
 }
 
 .fadingSlide {
