@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { FaGooglePlay } from 'react-icons/fa';
@@ -14,13 +14,30 @@ const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const pathname = usePathname();
     const { theme, toggleTheme } = useTheme();
+    const [hidden, setHidden] = useState(false);
+    const lastY = useRef(0);
+    const isOpenRef = useRef(false);
+    isOpenRef.current = isOpen;
+
+    // Hide navbar when scrolling down, show when scrolling up
+    useEffect(() => {
+        const onScroll = () => {
+            const y = window.scrollY;
+            if (isOpenRef.current || y < 80) setHidden(false);
+            else if (y > lastY.current + 5) setHidden(true);
+            else if (y < lastY.current - 5) setHidden(false);
+            lastY.current = y;
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
     if (pathname && pathname.startsWith('/admin')) {
         return null;
     }
 
     return (
-        <nav className={`${styles.navbar} ${theme === 'dark' ? styles.dark : ''}`} suppressHydrationWarning>
+        <nav className={`${styles.navbar} ${theme === 'dark' ? styles.dark : ''} ${hidden ? styles.hidden : ''}`} suppressHydrationWarning>
             <div className={styles.container}>
                 <div className={styles.navContent}>
                     {/* Logo */}

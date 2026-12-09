@@ -91,9 +91,6 @@ const Footer = () => {
 
     return (
         <>
-            {/* Spacer to push content up */}
-            <div className={styles.spacer} style={{ height: footerHeight }} />
-
             {/* Fixed Footer */}
             <div
                 ref={footerRef}
