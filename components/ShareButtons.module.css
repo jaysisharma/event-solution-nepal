@@ -1,0 +1,4 @@
+.row { display: flex; align-items: center; gap: 8px; }
+.label { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--text-secondary, #64748b); margin-right: 4px; }
+.btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-color, #e2e8f0); background: transparent; color: var(--foreground); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all .2s; }
+.btn:hover { background: var(--primary, #054F9E); color: #fff; border-color: var(--primary, #054F9E); }
